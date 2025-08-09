@@ -30,12 +30,12 @@ def fetch_pr_changes(repo_owner: str, repo_name: str, pr_number: int) -> list:
     try:
         # Get git PR metadata 
         pr_response = requests.get(pr_url, headers=headers)
-        pr_response.raise_for_status()   # need to check meaning of this code line
+        pr_response.raise_for_status()   
         pr_data = pr_response.json()
 
         # Get file changes
         files_response = requests.get(files_url, headers=headers)
-        files_response.raise_for_status() # need to check meaning of this code line
+        files_response.raise_for_status() 
         files_data = files_response.json()
 
         # Combining PR metadata and file changes
